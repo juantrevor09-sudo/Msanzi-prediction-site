@@ -11,7 +11,7 @@ body{margin:0;background:#F8FAFC;color:#1E3A8A}
 .header h1{margin:0;font-size:24px}
 .container{max-width:480px;margin:0 auto;padding:16px}
 .progress-wrap{background:#E2E8F0;height:8px;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress{height:100%;background:#2563EB;width:16%;transition:width .3s}
+.progress{height:100%;background:#2563EB;width:14%;transition:width .3s}
 .step-text{font-size:13px;color:#64748B;text-align:center}
 .card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-top:12px}
 .card h2{margin:0 0 8px;font-size:19px}
@@ -25,9 +25,11 @@ button{flex:1;padding:14px;border:none;border-radius:12px;font-size:15px;font-we
 .btn-telegram{background:#2563EB;color:#fff;width:100%}
 .hidden{display:none}
 .badge{background:#2563EB;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;display:inline-block}
-.wait-box{background:#FEF3C7;border:1px solid #F59E0B;padding:16px;border-radius:12px;text-align:center;margin-top:14px}
-.success{text-align:center}.success h1{color:#16A34A}
 .voucher-box{background:#EFF6FF;border:2px solid #2563EB;padding:14px;border-radius:12px;margin-top:12px}
+.wait-box{background:#FEF3C7;border:1px solid #F59E0B;padding:16px;border-radius:12px;text-align:center;margin-top:14px}
+.del-option{border:2px solid #E2E8F0;border-radius:12px;padding:14px;margin:8px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.del-option.selected{border-color:#2563EB;background:#EFF6FF}
+.success{text-align:center}.success h1{color:#16A34A}
 </style>
 </head>
 <body>
@@ -35,47 +37,66 @@ button{flex:1;padding:14px;border:none;border-radius:12px;font-size:15px;font-we
 <div class="header"><h1>🇿🇦 MZANSI SURE PREDICTION</h1><p>Today's Active Predictions - PSL & Europe</p></div>
 <div class="container">
 <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
-<div class="step-text" id="stepText">Step 1 of 6 - 16%</div>
+<div class="step-text" id="stepText">Step 1 of 7 - 14%</div>
 
 <!-- STEP 1 SITE -->
 <div class="card" id="step1"><span class="badge">STEP 1</span><h2>Choose Betting Site</h2><label>Betting Site</label><select id="site"><option>Hollywoodbets</option><option>Betway</option><option>Bet365</option><option>Sportingbet</option><option>Gbets</option><option>WSB</option><option>Betcoza</option><option>Lottostar</option></select><div class="btn-row"><button class="btn-next" onclick="go(2)">NEXT STEP →</button></div></div>
 
-<!-- STEP 2 PACKAGE -->
-<div class="card hidden" id="step2"><span class="badge">STEP 2</span><h2>Choose Package</h2><label>Duration</label><select id="duration" onchange="calc()"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select><label>Tier</label><select id="tier" onchange="calc()"><option value="regular">Regular - 3 Games</option><option value="normal">Normal - 6 Games</option><option value="vip">VIP - 9 Games</option><option value="vvip">VVIP - 12 Games</option></select><h3 id="priceDisplay" style="color:#2563EB">Price: R50 + Delivery R80 = R130</h3><div class="btn-row"><button class="btn-prev" onclick="go(1)">← PREVIOUS</button><button class="btn-next" onclick="go(3)">NEXT STEP →</button></div></div>
+<!-- STEP 2 PACKAGE ONLY - NO DELIVERY FEE -->
+<div class="card hidden" id="step2"><span class="badge">STEP 2</span><h2>Choose Package</h2><label>Duration</label><select id="duration" onchange="calc()"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select><label>Tier</label><select id="tier" onchange="calc()"><option value="regular">Regular - 3 Games</option><option value="normal">Normal - 6 Games</option><option value="vip">VIP - 9 Games</option><option value="vvip">VVIP - 12 Games</option></select><h3 style="color:#2563EB" id="priceDisplay">Package Price: R50</h3><p style="font-size:12px">You pay for package first ONLY. Delivery fee will be shown later after admin approves.</p><div class="btn-row"><button class="btn-prev" onclick="go(1)">← PREVIOUS</button><button class="btn-next" onclick="go(3)">NEXT STEP →</button></div></div>
 
-<!-- STEP 3 READY TO PAY -->
-<div class="card hidden" id="step3"><span class="badge">STEP 3</span><h2>Ready To Make Payment?</h2><p>Are you ready to buy your odds now?</p><p><b>You will buy in 2 SEPARATE steps.</b><br>First: Package Voucher ONLY.<br>After admin approves: Delivery Voucher.</p><div class="btn-row"><button class="btn-prev" onclick="go(2)">← PREVIOUS</button><button class="btn-next" onclick="go(4)">YES, I'M READY TO PAY →</button></div></div>
+<!-- STEP 3 READY -->
+<div class="card hidden" id="step3"><span class="badge">STEP 3</span><h2>Ready To Make Payment?</h2><p>Are you ready to buy your odds now?</p><p><b>First:</b> Package Voucher ONLY.<br><b>After Admin Approves:</b> Choose delivery method + pay delivery.</p><div class="btn-row"><button class="btn-prev" onclick="go(2)">← PREVIOUS</button><button class="btn-next" onclick="go(4)">YES, I'M READY TO PAY →</button></div></div>
 
-<!-- STEP 4 VOUCHER 1 ONLY OTT / 1VOUCHER -->
-<div class="card hidden" id="step4"><span class="badge">STEP 4 - BUY ODDS FIRST</span><h2>Buy ONLY OTT Voucher OR 1Voucher</h2><div class="voucher-box"><h3>Voucher 1 - Package ONLY</h3><p><b>Amount: <span id="pkgPrice">R50</span></b><br>Buy ONLY OTT Voucher OR 1Voucher for this amount. Do NOT buy delivery yet.</p></div><label>Upload Photo 1 - Package Voucher</label><input type="file" accept="image/*"><label>Voucher PIN 1 - Package</label><input placeholder="Enter PIN 1"><label>Your Telegram Username</label><input placeholder="@YourUsername"><div class="btn-row"><button class="btn-prev" onclick="go(3)">← PREVIOUS</button><button class="btn-next" onclick="submitStep1()">SUBMIT VOUCHER 1 →</button></div><a href="https://t.me/Msanzibot"><button class="btn-telegram" style="margin-top:10px">OPEN TELEGRAM BOT @Msanzibot</button></a></div>
+<!-- STEP 4 VOUCHER 1 ONLY -->
+<div class="card hidden" id="step4"><span class="badge">STEP 4 - BUY ODDS FIRST</span><h2>Buy ONLY OTT Voucher OR 1Voucher</h2><div class="voucher-box"><h3>Voucher 1 - Package ONLY</h3><p><b>Amount: <span id="pkgPrice">R50</span></b><br>Buy ONLY OTT / 1Voucher for this amount. Do NOT buy delivery yet.</p></div><label>Upload Photo 1 - Package Voucher</label><input type="file" accept="image/*"><label>Voucher PIN 1 - Package</label><input placeholder="Enter PIN 1"><label>Your Telegram Username</label><input placeholder="@YourUsername"><div class="btn-row"><button class="btn-prev" onclick="go(3)">← PREVIOUS</button><button class="btn-next" onclick="submitStep1()">SUBMIT VOUCHER 1 →</button></div><a href="https://t.me/Msanzibot"><button class="btn-telegram" style="margin-top:10px">OPEN TELEGRAM BOT @Msanzibot</button></a></div>
 
-<!-- STEP 4B WAITING / PAUSE -->
-<div class="card hidden" id="step4b"><span class="badge">WAITING FOR APPROVAL</span><h2>⏳ Waiting For Admin Approval</h2><div class="wait-box"><h3>⏸️ PAUSED</h3><p>Your Voucher 1 has been sent to Admin @Msanzi205.</p><p><b>Do NOT buy delivery voucher yet.</b><br>Wait until admin taps <b>Allow Proceed</b>.</p><p>You will get a message in @Msanzibot when approved.</p></div><p style="font-size:12px;text-align:center">Admin sees: STEP 1 - PACKAGE - Approve access? [Allow Proceed] [Decline]</p><div class="btn-row"><button class="btn-next" onclick="go(5)">I GOT APPROVED - CONTINUE →</button></div><p style="font-size:11px;text-align:center;color:#64748B">In real bot, this button only works after admin approves. For now client taps after receiving approval message.</p></div>
+<!-- PAUSE 1 -->
+<div class="card hidden" id="step4b"><span class="badge">WAITING FOR APPROVAL</span><h2>⏳ Waiting For Admin Approval - Voucher 1</h2><div class="wait-box"><h3>⏸️ PAUSED 1</h3><p>Voucher 1 sent to Admin @Msanzi205.</p><p><b>Do NOT buy delivery yet.</b> Wait for Allow Proceed.</p></div><p style="font-size:12px;text-align:center">Admin sees: STEP 1 - PACKAGE - Approve? [Allow Proceed] [Decline]</p><div class="btn-row"><button class="btn-next" onclick="go(5)">I GOT APPROVED - CONTINUE →</button></div></div>
 
-<!-- STEP 5 DELIVERY AFTER APPROVAL -->
-<div class="card hidden" id="step5"><span class="badge">STEP 5 - CODE DELIVERY</span><h2>✅ Step 1 Approved! Now Delivery</h2><p>Admin approved your package voucher. Now proceed for code delivery.</p><div class="voucher-box"><h3>Voucher 2 - Delivery ONLY</h3><p><b>Delivery: Telegram Only - R80</b><br>Buy OTT / 1Voucher R80 for delivery.</p></div><label>Upload Photo 2 - Delivery Voucher R80</label><input type="file" accept="image/*"><label>Voucher PIN 2 - Delivery</label><input placeholder="Enter PIN 2"><div class="btn-row"><button class="btn-prev" onclick="go(4)">← PREVIOUS</button><button class="btn-next" onclick="go(6)">SUBMIT VOUCHER 2 →</button></div></div>
+<!-- STEP 5 CHOOSE DELIVERY -->
+<div class="card hidden" id="step5"><span class="badge">STEP 5 - AFTER APPROVAL</span><h2>✅ Step 1 Approved! Choose Delivery Method</h2><p>Admin approved your code buying fee. Now choose how you want to receive your code:</p>
+<div class="del-option selected" onclick="selectDel(this,'Telegram','80')"><span>📱 <b>Telegram</b><br><small style="color:#64748B">Fastest - 5-15 mins</small></span><b>R80</b></div>
+<div class="del-option" onclick="selectDel(this,'Email','100')"><span>📧 <b>Email</b><br><small style="color:#64748B">Sent to your email</small></span><b>R100</b></div>
+<div class="del-option" onclick="selectDel(this,'Facebook','100')"><span>📘 <b>Facebook</b><br><small style="color:#64748B">Via Facebook Messenger</small></span><b>R100</b></div>
+<div class="del-option" onclick="selectDel(this,'Gmail','100')"><span>📩 <b>Gmail</b><br><small style="color:#64748B">Sent to your Gmail</small></span><b>R100</b></div>
+<label id="delContactLabel">Your Telegram Username</label>
+<input id="delContact" placeholder="@YourUsername">
+<h3 style="color:#2563EB">Delivery Fee: <span id="selectedDelPrice">R80</span> - <span id="selectedDelName">Telegram</span></h3>
+<div class="btn-row"><button class="btn-prev" onclick="go('4b')">← PREVIOUS</button><button class="btn-next" onclick="go(6)">CONTINUE TO PAY DELIVERY →</button></div></div>
 
-<!-- STEP 6 CONGRATS -->
-<div class="card hidden success" id="step6"><h1>✅ CONGRATULATIONS!</h1><h2>Your Code Is In Progress...</h2><p>Admin @Msanzi205 verified both vouchers separately.</p><p>You will receive your code in Telegram in 5-15 mins.</p><p><b>Site:</b> <span id="finalSite"></span><br><b>Package:</b> <span id="finalPkg"></span></p><div class="btn-row"><button class="btn-next" onclick="go(1)">Buy Another Package</button></div></div>
+<!-- STEP 6 VOUCHER 2 -->
+<div class="card hidden" id="step6"><span class="badge">STEP 6 - CODE DELIVERY</span><h2>Pay Delivery - <span id="finalDelName2">Telegram</span></h2><div class="voucher-box"><h3>Voucher 2 - Delivery ONLY</h3><p><b>Delivery Method: <span id="finalDelName">Telegram</span></b><br><b>Amount: <span id="finalDelPrice">R80</span></b><br>Buy OTT / 1Voucher for this delivery amount.</p></div><label>Upload Photo 2 - Delivery Voucher</label><input type="file" accept="image/*"><label>Voucher PIN 2 - Delivery</label><input placeholder="Enter PIN 2"><div class="btn-row"><button class="btn-prev" onclick="go(5)">← PREVIOUS</button><button class="btn-next" onclick="submitStep2()">SUBMIT VOUCHER 2 →</button></div></div>
+
+<!-- PAUSE 2 - NEW -->
+<div class="card hidden" id="step6b"><span class="badge">WAITING FOR APPROVAL</span><h2>⏳ Waiting For Admin Approval - Voucher 2</h2><div class="wait-box"><h3>⏸️ PAUSED 2</h3><p>Delivery Voucher 2 sent to Admin @Msanzi205.</p><p><b>Do NOT expect code yet.</b><br>Wait until admin taps <b>Allow Proceed</b> for delivery.</p><p>You will get a message in @Msanzibot when approved.</p></div><p style="font-size:12px;text-align:center">Admin sees: STEP 2 - DELIVERY - Approve? [Allow Proceed] [Decline]</p><div class="btn-row"><button class="btn-next" onclick="go(7)">I GOT APPROVED - SHOW MY CODE STATUS →</button></div></div>
+
+<!-- STEP 7 CONGRATS - ONLY AFTER PAUSE 2 -->
+<div class="card hidden success" id="step7"><h1>✅ CONGRATULATIONS!</h1><h2>Your Code Is In Progress...</h2><p>Admin @Msanzi205 verified BOTH vouchers separately.</p><p>Your code will be sent via your chosen delivery method.</p><p><b>Site:</b> <span id="finalSite"></span><br><b>Package:</b> <span id="finalPkg"></span><br><b>Delivery:</b> <span id="finalDelFull"></span></p><div class="btn-row"><button class="btn-next" onclick="go(1)">Buy Another Package</button></div></div>
 
 <p style="text-align:center;font-size:11px;color:#64748B">18+ Only. Betting involves risk. No prediction is 100% guaranteed. Play responsibly.</p>
 </div>
 <script>
 const base={daily:{regular:50,normal:100,vip:200,vvip:300},weekly:{regular:150,normal:300,vip:600,vvip:900},monthly:{regular:500,normal:1000,vip:2000,vvip:3000}};
 const tierName={regular:"Regular 3 Games",normal:"Normal 6 Games",vip:"VIP 9 Games",vvip:"VVIP 12 Games"};
+let selDelName='Telegram', selDelPrice='80';
 function go(n){
-  for(let i=1;i<=6;i++){document.getElementById('step'+i).classList.add('hidden')}
+  for(let i=1;i<=7;i++){document.getElementById('step'+i).classList.add('hidden')}
   document.getElementById('step4b').classList.add('hidden');
-  if(n==='4b'){document.getElementById('step4b').classList.remove('hidden'); document.getElementById('progressBar').style.width='66%'; document.getElementById('stepText').innerText='Step 4 of 6 - Waiting For Approval'; window.scrollTo(0,0); return;}
+  document.getElementById('step6b').classList.add('hidden');
+  if(n==='4b'){document.getElementById('step4b').classList.remove('hidden'); document.getElementById('progressBar').style.width='57%'; document.getElementById('stepText').innerText='Step 4 - Waiting Approval 1'; window.scrollTo(0,0); return;}
+  if(n==='6b'){document.getElementById('step6b').classList.remove('hidden'); document.getElementById('progressBar').style.width='85%'; document.getElementById('stepText').innerText='Step 6 - Waiting Approval 2'; window.scrollTo(0,0); return;}
   document.getElementById('step'+n).classList.remove('hidden');
-  document.getElementById('progressBar').style.width=(n*16.6)+'%';
-  document.getElementById('stepText').innerText=`Step ${n} of 6 - ${Math.round(n*16.6)}%`;
-  if(n===6){document.getElementById('finalSite').innerText=document.getElementById('site').value; document.getElementById('finalPkg').innerText=tierName[document.getElementById('tier').value]+" - "+document.getElementById('duration').value;}
+  document.getElementById('progressBar').style.width=(n*14.2)+'%';
+  document.getElementById('stepText').innerText=`Step ${n} of 7 - ${Math.round(n*14.2)}%`;
+  if(n===7){document.getElementById('finalSite').innerText=document.getElementById('site').value; document.getElementById('finalPkg').innerText=tierName[document.getElementById('tier').value]+" - "+document.getElementById('duration').value; document.getElementById('finalDelFull').innerText=selDelName+" - R"+selDelPrice+" - "+document.getElementById('delContact').value;}
   window.scrollTo(0,0);
 }
-function calc(){let d=document.getElementById('duration').value; let t=document.getElementById('tier').value; let price=base[d][t]; document.getElementById('priceDisplay').innerText=`Price: R${price} + Delivery R80 = R${price+80}`; document.getElementById('pkgPrice').innerText=`R${price}`;}
-function submitStep1(){alert("Voucher 1 Sent to @Msanzibot. PAUSED - Wait for Admin Approval."); go('4b');}
+function calc(){let d=document.getElementById('duration').value; let t=document.getElementById('tier').value; let price=base[d][t]; document.getElementById('priceDisplay').innerText=`Package Price: R${price}`; document.getElementById('pkgPrice').innerText=`R${price}`;}
+function selectDel(el,name,price){document.querySelectorAll('.del-option').forEach(e=>e.classList.remove('selected')); el.classList.add('selected'); selDelName=name; selDelPrice=price; document.getElementById('selectedDelPrice').innerText='R'+price; document.getElementById('selectedDelName').innerText=name; document.getElementById('finalDelName').innerText=name; document.getElementById('finalDelName2').innerText=name; document.getElementById('finalDelPrice').innerText='R'+price; let labels={Telegram:'Your Telegram Username',Email:'Your Email Address',Facebook:'Your Facebook Name / Link',Gmail:'Your Gmail Address'}; document.getElementById('delContactLabel').innerText=labels[name]; document.getElementById('delContact').placeholder=labels[name];}
+function submitStep1(){alert("Voucher 1 Sent to @Msanzibot. PAUSED 1 - Wait for Admin Approval."); go('4b');}
+function submitStep2(){alert("Voucher 2 Sent to @Msanzibot. PAUSED 2 - Wait for Admin Approval before Congratulations."); go('6b');}
 calc();
 </script>
 </body>
-</html>
+  </html>
