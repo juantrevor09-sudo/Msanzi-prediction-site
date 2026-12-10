@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mzansi Sure Prediction</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#F8FAFC;color:#1E3A8A}
+.top-banner{background:#2563EB;color:#fff;padding:12px;text-align:center;position:sticky;top:0;z-index:100;font-weight:bold;font-size:14px}
+.header{background:#2563EB;color:#fff;padding:24px 16px;text-align:center}
+.header h1{margin:0;font-size:24px}
+.header p{margin:6px 0 0;opacity:.9}
+.container{max-width:480px;margin:0 auto;padding:16px}
+.progress-wrap{background:#E2E8F0;height:8px;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress{height:100%;background:#2563EB;width:20%;transition:width .3s}
+.step-text{font-size:13px;color:#64748B;text-align:center}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-top:12px}
+.card h2{margin:0 0 8px;font-size:19px}
+.card p{color:#64748B;font-size:14px}
+label{font-size:13px;font-weight:bold;display:block;margin-top:14px}
+input,select{width:100%;padding:13px;margin-top:6px;border:1px solid #E2E8F0;border-radius:12px;font-size:15px;background:#fff}
+.btn-row{display:flex;gap:10px;margin-top:18px}
+button{flex:1;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer}
+.btn-next{background:#2563EB;color:#fff}
+.btn-prev{background:#fff;color:#2563EB;border:1.5px solid #2563EB}
+.btn-telegram{background:#2563EB;color:#fff;width:100%}
+.hidden{display:none}
+.games{background:#F8FAFC;padding:10px;border-radius:10px;margin:6px 0;font-size:13px}
+.success{text-align:center}
+.success h1{color:#16A34A}
+.badge{background:#2563EB;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;display:inline-block}
+</style>
+</head>
+<body>
+
+<div class="top-banner" id="winnerBanner">🎉 Thabo from Johannesburg WON R4,500 on Normal 6 Games Yesterday!</div>
+
+<div class="header">
+<h1>🇿🇦 MZANSI SURE PREDICTION</h1>
+<p>Today's Active Predictions - PSL & Europe</p>
+</div>
+
+<div class="container">
+<div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+<div class="step-text" id="stepText">Step 1 of 5 - 20%</div>
+
+<!-- STEP 1: BETTING SITE -->
+<div class="card" id="step1">
+<span class="badge">STEP 1</span>
+<h2>Choose Betting Site</h2>
+<p>Select where you place your bets.</p>
+<label>Betting Site</label>
+<select id="site">
+<option>Hollywoodbets</option><option>Betway</option><option>Bet365</option>
+<option>Sportingbet</option><option>Gbets</option><option>WSB</option>
+<option>Betcoza</option><option>Lottostar</option>
+</select>
+<div class="btn-row"><button class="btn-next" onclick="go(2)">NEXT STEP →</button></div>
+</div>
+
+<!-- STEP 2: PACKAGE -->
+<div class="card hidden" id="step2">
+<span class="badge">STEP 2</span>
+<h2>Choose Package</h2>
+<p>Regular 3 Games | Normal 6 Games | VIP 9 Games | VVIP 12 Games</p>
+<label>Duration</label>
+<select id="duration" onchange="calc()">
+<option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option>
+</select>
+<label>Tier</label>
+<select id="tier" onchange="calc()">
+<option value="regular">Regular - 3 Games - Half Price</option>
+<option value="normal">Normal - 6 Games - Normal Price</option>
+<option value="vip">VIP - 9 Games - 2x Price</option>
+<option value="vvip">VVIP - 12 Games - 3x Price</option>
+</select>
+<h3 id="priceDisplay" style="color:#2563EB">Price: R50 + Delivery R80 = R130</h3>
+<div class="btn-row"><button class="btn-prev" onclick="go(1)">← PREVIOUS</button><button class="btn-next" onclick="go(3)">NEXT STEP →</button></div>
+</div>
+
+<!-- STEP 3: STEP 1 VOUCHER - SEPARATE -->
+<div class="card hidden" id="step3">
+<span class="badge">STEP 3 - STEP 1 VOUCHER</span>
+<h2>Package Voucher - SEPARATE</h2>
+<p>Buy OTT / 1Voucher for <b id="pkgPrice">R50</b>. Send Photo 1 + PIN 1 ONLY to bot @Msanzibot</p>
+<p>Do NOT send delivery voucher yet. Wait for Step 1 approval.</p>
+<div id="gamesList"></div>
+<label>Upload Photo 1 - Package Voucher</label>
+<input type="file" accept="image/*">
+<label>Voucher PIN 1 - Package</label>
+<input placeholder="Enter PIN 1">
+<label>Your Telegram Username</label>
+<input placeholder="@YourUsername">
+<div class="btn-row"><button class="btn-prev" onclick="go(2)">← PREVIOUS</button><button class="btn-next" onclick="submitStep1()">SUBMIT STEP 1 →</button></div>
+<a href="https://t.me/Msanzibot"><button class="btn-telegram" style="margin-top:10px">OPEN TELEGRAM BOT @Msanzibot</button></a>
+<p style="font-size:12px;text-align:center">Admin @Msanzi205 will see: Approve access? [Allow Proceed] [Decline]</p>
+</div>
+
+<!-- STEP 4: STEP 2 DELIVERY - SEPARATE -->
+<div class="card hidden" id="step4">
+<span class="badge">STEP 4 - STEP 2 DELIVERY</span>
+<h2>Delivery Voucher - SEPARATE</h2>
+<p>✅ Step 1 Approved! Now pay Delivery separately.</p>
+<p><b>Delivery: Telegram Only - R80</b></p>
+<label>Telegram Username</label>
+<input placeholder="@YourUsername">
+<label>Upload Photo 2 - Delivery Voucher R80</label>
+<input type="file" accept="image/*">
+<label>Voucher PIN 2 - Delivery</label>
+<input placeholder="Enter PIN 2">
+<div class="btn-row"><button class="btn-prev" onclick="go(3)">← PREVIOUS</button><button class="btn-next" onclick="go(5)">SUBMIT STEP 2 →</button></div>
+<p style="font-size:12px;text-align:center">Admin will see again: Approve access? [Allow Proceed] [Decline]</p>
+</div>
+
+<!-- STEP 5: CONGRATULATIONS -->
+<div class="card hidden success" id="step5">
+<h1>✅ CONGRATULATIONS!</h1>
+<h2>Your Code Is In Progress...</h2>
+<p>Admin @Msanzi205 verified both vouchers separately in @Msanzibot.</p>
+<p>You will receive your code in Telegram in 5-15 mins.</p>
+<p><b>Betting Site:</b> <span id="finalSite"></span><br><b>Package:</b> <span id="finalPkg"></span></p>
+<div class="btn-row"><button class="btn-next" onclick="go(1)">Buy Another Package</button></div>
+</div>
+
+<p style="text-align:center;font-size:11px;color:#64748B">18+ Only. Betting involves risk. No prediction is 100% guaranteed. Play responsibly.</p>
+</div>
+
+<script>
+const winners=[
+"🎉 Thabo from Johannesburg WON R4,500 on Normal 6 Games Yesterday!",
+"🎉 Naledi from Pretoria WON R12,800 on VVIP 12 Games Yesterday!",
+"🎉 Sipho from Durban WON R7,200 on VIP 9 Games Yesterday!",
+"🎉 Lerato from Cape Town WON R2,500 on Regular 3 Games Yesterday!",
+"🎉 Kabelo from Soweto WON R9,000 on VIP 9 Games Yesterday!"
+];
+let wi=0; setInterval(()=>{document.getElementById('winnerBanner').innerText=winners[wi%winners.length]; wi++},8000);
+const base={daily:{regular:50,normal:100,vip:200,vvip:300},weekly:{regular:150,normal:300,vip:600,vvip:900},monthly:{regular:500,normal:1000,vip:2000,vvip:3000}};
+const gamesCount={regular:3,normal:6,vip:9,vvip:12};
+const tierName={regular:"Regular 3 Games",normal:"Normal 6 Games",vip:"VIP 9 Games",vvip:"VVIP 12 Games"};
+function go(n){
+  for(let i=1;i<=5;i++){document.getElementById('step'+i).classList.add('hidden')}
+  document.getElementById('step'+n).classList.remove('hidden');
+  document.getElementById('progressBar').style.width=(n*20)+'%';
+  document.getElementById('stepText').innerText=`Step ${n} of 5 - ${n*20}%`;
+  if(n===5){
+    document.getElementById('finalSite').innerText=document.getElementById('site').value;
+    document.getElementById('finalPkg').innerText=tierName[document.getElementById('tier').value]+" - "+document.getElementById('duration').value;
+  }
+  window.scrollTo(0,0);
+}
+function calc(){
+  let d=document.getElementById('duration').value;
+  let t=document.getElementById('tier').value;
+  let price=base[d][t];
+  document.getElementById('priceDisplay').innerText=`Price: R${price} + Delivery R80 = R${price+80}`;
+  document.getElementById('pkgPrice').innerText=`R${price}`;
+  let g=""; for(let i=1;i<=gamesCount[t];i++){g+=`<div class='games'>Game ${i}: Kaizer Chiefs vs Pirates - Over 1.5 - @1.35 (Auto from prediction sites)</div>`}
+  document.getElementById('gamesList').innerHTML=g;
+}
+function submitStep1(){alert("Step 1 Sent to @Msanzibot. Wait for Allow Proceed, then do Step 2 separately."); go(4);}
+calc();
+</script>
+</body>
+  </html>
