@@ -1,127 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mzansi Sure Prediction</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#F8FAFC;color:#1E3A8A}
-.top-banner{background:#2563EB;color:#fff;padding:12px;text-align:center;position:sticky;top:0;z-index:100;font-weight:bold;font-size:14px}
-.header{background:#2563EB;color:#fff;padding:24px 16px;text-align:center}
-.header h1{margin:0;font-size:24px}
-.container{max-width:480px;margin:0 auto;padding:16px}
-.progress-wrap{background:#E2E8F0;height:8px;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress{height:100%;background:#2563EB;width:14%;transition:width .3s}
-.step-text{font-size:13px;color:#64748B;text-align:center}
-.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-top:12px}
-.card h2{margin:0 0 8px;font-size:19px}
-.card p{color:#64748B;font-size:14px}
-label{font-size:13px;font-weight:bold;display:block;margin-top:14px}
-input,select{width:100%;padding:13px;margin-top:6px;border:1px solid #E2E8F0;border-radius:12px;font-size:15px}
-.btn-row{display:flex;gap:10px;margin-top:18px}
-button{flex:1;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer}
-.btn-next{background:#2563EB;color:#fff}
-.btn-prev{background:#fff;color:#2563EB;border:1.5px solid #2563EB}
-.btn-telegram{background:#2563EB;color:#fff;width:100%}
-.hidden{display:none}
-.badge{background:#2563EB;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;display:inline-block}
-.voucher-box{background:#EFF6FF;border:2px solid #2563EB;padding:14px;border-radius:12px;margin-top:12px}
-.wait-box{background:#FEF3C7;border:1px solid #F59E0B;padding:20px;border-radius:12px;text-align:center;margin-top:14px}
-.del-option{border:2px solid #E2E8F0;border-radius:12px;padding:14px;margin:8px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.del-option.selected{border-color:#2563EB;background:#EFF6FF}
-.success{text-align:center}.success h1{color:#16A34A}
-.spinner{width:50px;height:50px;border:5px solid #E2E8F0;border-top:5px solid #2563EB;border-radius:50%;margin:16px auto;animation:spin 1s linear infinite}
-@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-.loading-text{font-weight:bold;color:#2563EB;font-size:15px}
-.error{color:#DC2626;font-size:13px;margin-top:6px;display:none}
-</style>
-</head>
-<body>
-<div class="top-banner">🎉 Thabo from Johannesburg WON R4,500 on Normal 6 Games Yesterday!</div>
-<div class="header"><h1>🇿🇦 MZANSI SURE PREDICTION</h1><p>Today's Active Predictions - PSL & Europe</p></div>
-<div class="container">
-<div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
-<div class="step-text" id="stepText">Step 1 of 7 - 14%</div>
+let currentId = '';
+async function fileToBase64(file){ return new Promise(r=>{ const reader=new FileReader(); reader.onload=()=>r(reader.result); reader.readAsDataURL(file); }); }
 
-<!-- STEP 1: BETTING SITE -->
-<div class="card" id="step1"><span class="badge">STEP 1</span><h2>Choose Betting Site</h2><label>Betting Site</label><select id="site"><option>Hollywoodbets</option><option>Betway</option><option>Bet365</option><option>Sportingbet</option><option>Gbets</option><option>WSB</option><option>Betcoza</option><option>Lottostar</option></select><div class="btn-row"><button class="btn-next" onclick="go(2)">NEXT STEP →</button></div></div>
-
-<!-- STEP 2: PACKAGE ONLY - NO DELIVERY FEE HERE -->
-<div class="card hidden" id="step2"><span class="badge">STEP 2</span><h2>Choose Package</h2><label>Duration</label><select id="duration" onchange="calc()"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select><label>Tier</label><select id="tier" onchange="calc()"><option value="regular">Regular - 3 Games</option><option value="normal">Normal - 6 Games</option><option value="vip">VIP - 9 Games</option><option value="vvip">VVIP - 12 Games</option></select><h3 style="color:#2563EB" id="priceDisplay">Package Price: R50</h3><p style="font-size:12px">You pay for package first ONLY. Delivery fee will be shown later after admin approves.</p><div class="btn-row"><button class="btn-prev" onclick="go(1)">← PREVIOUS</button><button class="btn-next" onclick="go(3)">NEXT STEP →</button></div></div>
-
-<!-- STEP 3: READY TO PAY -->
-<div class="card hidden" id="step3"><span class="badge">STEP 3</span><h2>Ready To Make Payment?</h2><p>Are you ready to buy your odds now?</p><p><b>First:</b> Package Voucher ONLY.<br><b>After Admin Approves:</b> Choose delivery method + pay delivery.</p><div class="btn-row"><button class="btn-prev" onclick="go(2)">← PREVIOUS</button><button class="btn-next" onclick="go(4)">YES, I'M READY TO PAY →</button></div></div>
-
-<!-- STEP 4: VOUCHER 1 - ONLY OTT / 1VOUCHER - SEPARATE -->
-<div class="card hidden" id="step4"><span class="badge">STEP 4 - BUY ODDS FIRST</span><h2>Buy ONLY OTT Voucher OR 1Voucher</h2><div class="voucher-box"><h3>Voucher 1 - Package ONLY</h3><p><b>Amount: <span id="pkgPrice">R50</span></b><br>Buy ONLY OTT / 1Voucher for this amount. Do NOT buy delivery yet.</p></div><label>Upload Photo 1 - Package Voucher</label><input id="photo1" type="file" accept="image/*"><div class="error" id="errPhoto1">❌ Please upload Photo 1</div><label>Voucher PIN 1 - Package</label><input id="pin1" placeholder="Enter PIN 1 - 8-16 numbers"><div class="error" id="errPin1">❌ Invalid PIN 1 - Must be 8-16 numbers only</div><label>Your Telegram Username</label><input id="user1" placeholder="@YourUsername"><div class="btn-row"><button class="btn-prev" onclick="go(3)">← PREVIOUS</button><button class="btn-next" onclick="submitStep1()">SUBMIT VOUCHER 1 →</button></div><a href="https://t.me/Msanzibot"><button class="btn-telegram" style="margin-top:10px">OPEN TELEGRAM BOT @Msanzibot</button></a></div>
-
-<!-- PAUSE 1: LOADING ONLY - NO BUTTON -->
-<div class="card hidden" id="step4b"><span class="badge">WAITING FOR APPROVAL</span><h2>⏳ Waiting For Admin Approval - Voucher 1</h2><div class="wait-box"><div class="spinner"></div><p class="loading-text">Loading... Please Wait</p><p>Voucher 1 sent to Admin @Msanzi205.</p><p><b>Do NOT close this page.</b><br>Admin is checking your voucher.<br>When admin taps <b>Allow Proceed</b>, you will get a link in @Msanzibot to continue automatically.</p></div><p style="font-size:12px;text-align:center">Admin sees: STEP 1 - PACKAGE - Approve? [Allow Proceed] [Decline]</p></div>
-
-<!-- STEP 5: AFTER APPROVAL - CHOOSE DELIVERY METHOD - DELIVERY FEE ONLY HERE -->
-<div class="card hidden" id="step5"><span class="badge">STEP 5 - AFTER APPROVAL</span><h2>✅ Step 1 Approved! Choose Delivery Method</h2><p>Admin approved your code buying fee. Now choose how you want to receive your code:</p>
-<div class="del-option selected" onclick="selectDel(this,'Telegram','80')"><span>📱 <b>Telegram</b><br><small style="color:#64748B">Fastest - 5-15 mins</small></span><b>R80</b></div>
-<div class="del-option" onclick="selectDel(this,'Email','100')"><span>📧 <b>Email</b><br><small style="color:#64748B">Sent to your email</small></span><b>R100</b></div>
-<div class="del-option" onclick="selectDel(this,'Facebook','100')"><span>📘 <b>Facebook</b><br><small style="color:#64748B">Via Facebook Messenger</small></span><b>R100</b></div>
-<div class="del-option" onclick="selectDel(this,'Gmail','100')"><span>📩 <b>Gmail</b><br><small style="color:#64748B">Sent to your Gmail</small></span><b>R100</b></div>
-<label id="delContactLabel">Your Telegram Username</label>
-<input id="delContact" placeholder="@YourUsername">
-<h3 style="color:#2563EB">Delivery Fee: <span id="selectedDelPrice">R80</span> - <span id="selectedDelName">Telegram</span></h3>
-<div class="btn-row"><button class="btn-next" onclick="go(6)">CONTINUE TO PAY DELIVERY →</button></div></div>
-
-<!-- STEP 6: VOUCHER 2 - DELIVERY ONLY - SEPARATE -->
-<div class="card hidden" id="step6"><span class="badge">STEP 6 - CODE DELIVERY</span><h2>Pay Delivery - <span id="finalDelName2">Telegram</span></h2><div class="voucher-box"><h3>Voucher 2 - Delivery ONLY</h3><p><b>Delivery Method: <span id="finalDelName">Telegram</span></b><br><b>Amount: <span id="finalDelPrice">R80</span></b><br>Buy OTT / 1Voucher for this delivery amount.</p></div><label>Upload Photo 2 - Delivery Voucher</label><input id="photo2" type="file" accept="image/*"><div class="error" id="errPhoto2">❌ Please upload Photo 2</div><label>Voucher PIN 2 - Delivery</label><input id="pin2" placeholder="Enter PIN 2 - 8-16 numbers"><div class="error" id="errPin2">❌ Invalid PIN 2 - Must be 8-16 numbers, not same as PIN 1</div><div class="btn-row"><button class="btn-prev" onclick="go(5)">← PREVIOUS</button><button class="btn-next" onclick="submitStep2()">SUBMIT VOUCHER 2 →</button></div></div>
-
-<!-- PAUSE 2: LOADING ONLY - NO BUTTON - BEFORE CONGRATS -->
-<div class="card hidden" id="step6b"><span class="badge">WAITING FOR APPROVAL</span><h2>⏳ Waiting For Admin Approval - Voucher 2</h2><div class="wait-box"><div class="spinner"></div><p class="loading-text">Loading... Please Wait</p><p>Delivery Voucher 2 sent to Admin @Msanzi205.</p><p><b>Do NOT close this page.</b><br>When admin taps <b>Allow Proceed</b>, you will get a link in @Msanzibot to see Congratulations automatically.</p></div><p style="font-size:12px;text-align:center">Admin sees: STEP 2 - DELIVERY - Approve? [Allow Proceed] [Decline]</p></div>
-
-<!-- STEP 7: CONGRATS - ONLY AFTER PAUSE 2 APPROVAL -->
-<div class="card hidden success" id="step7"><h1>✅ CONGRATULATIONS!</h1><h2>Your Code Is In Progress...</h2><p>Admin @Msanzi205 verified BOTH vouchers separately.</p><p>Your code will be sent via your chosen delivery method.</p><p><b>Site:</b> <span id="finalSite"></span><br><b>Package:</b> <span id="finalPkg"></span><br><b>Delivery:</b> <span id="finalDelFull"></span></p><div class="btn-row"><button class="btn-next" onclick="go(1)">Buy Another Package</button></div></div>
-
-<p style="text-align:center;font-size:11px;color:#64748B">18+ Only. Betting involves risk. No prediction is 100% guaranteed. Play responsibly.</p>
-</div>
-<script>
-const base={daily:{regular:50,normal:100,vip:200,vvip:300},weekly:{regular:150,normal:300,vip:600,vvip:900},monthly:{regular:500,normal:1000,vip:2000,vvip:3000}};
-const tierName={regular:"Regular 3 Games",normal:"Normal 6 Games",vip:"VIP 9 Games",vvip:"VVIP 12 Games"};
-let selDelName='Telegram', selDelPrice='80', savedPin1='';
-function go(n){
-  for(let i=1;i<=7;i++){document.getElementById('step'+i).classList.add('hidden')}
-  document.getElementById('step4b').classList.add('hidden');
-  document.getElementById('step6b').classList.add('hidden');
-  if(n==='4b'){document.getElementById('step4b').classList.remove('hidden'); document.getElementById('progressBar').style.width='57%'; document.getElementById('stepText').innerText='Step 4 - Waiting Approval 1 - Loading...'; window.scrollTo(0,0); return;}
-  if(n==='6b'){document.getElementById('step6b').classList.remove('hidden'); document.getElementById('progressBar').style.width='85%'; document.getElementById('stepText').innerText='Step 6 - Waiting Approval 2 - Loading...'; window.scrollTo(0,0); return;}
-  document.getElementById('step'+n).classList.remove('hidden');
-  document.getElementById('progressBar').style.width=(n*14.2)+'%';
-  document.getElementById('stepText').innerText=`Step ${n} of 7 - ${Math.round(n*14.2)}%`;
-  if(n===7){document.getElementById('finalSite').innerText=document.getElementById('site').value; document.getElementById('finalPkg').innerText=tierName[document.getElementById('tier').value]+" - "+document.getElementById('duration').value; document.getElementById('finalDelFull').innerText=selDelName+" - R"+selDelPrice+" - "+document.getElementById('delContact').value;}
-  window.scrollTo(0,0);
-}
-function calc(){let d=document.getElementById('duration').value; let t=document.getElementById('tier').value; let price=base[d][t]; document.getElementById('priceDisplay').innerText=`Package Price: R${price}`; document.getElementById('pkgPrice').innerText=`R${price}`;}
-function selectDel(el,name,price){document.querySelectorAll('.del-option').forEach(e=>e.classList.remove('selected')); el.classList.add('selected'); selDelName=name; selDelPrice=price; document.getElementById('selectedDelPrice').innerText='R'+price; document.getElementById('selectedDelName').innerText=name; document.getElementById('finalDelName').innerText=name; document.getElementById('finalDelName2').innerText=name; document.getElementById('finalDelPrice').innerText='R'+price; let labels={Telegram:'Your Telegram Username',Email:'Your Email Address',Facebook:'Your Facebook Name / Link',Gmail:'Your Gmail Address'}; document.getElementById('delContactLabel').innerText=labels[name]; document.getElementById('delContact').placeholder=labels[name];}
-function isValidPin(p){return /^[0-9]{8,16}$/.test(p);}
-function submitStep1(){
-  let photo=document.getElementById('photo1').files.length;
-  let pin=document.getElementById('pin1').value.trim();
-  document.getElementById('errPhoto1').style.display=photo===0?'block':'none';
-  document.getElementById('errPin1').style.display=!isValidPin(pin)?'block':'none';
-  if(photo===0||!isValidPin(pin)) return;
-  savedPin1=pin;
-  alert("✅ Voucher 1 Valid. Sent to @Msanzibot. Now Loading - Wait for Admin Approval.");
+async function submitStep1(){
+  let photoFile = document.getElementById('photo1').files[0];
+  let pin = document.getElementById('pin1').value.trim();
+  let user = document.getElementById('user1').value.trim();
+  document.getElementById('errPhoto1').style.display = !photoFile ? 'block':'none';
+  document.getElementById('errPin1').style.display = !isValidPin(pin) ? 'block':'none';
+  if(!photoFile || !isValidPin(pin)) return;
+  savedPin1 = pin;
+  currentId = 'v1_' + Date.now() + '_' + Math.floor(Math.random()*9999);
+  let photo = await fileToBase64(photoFile);
+  await fetch('/api/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id: currentId, step: 1, site: document.getElementById('site').value, pkg: document.getElementById('duration').value+'-'+document.getElementById('tier').value, pin, username: user, photo})});
   go('4b');
+  pollStatus(currentId, 5); // auto go to Step 5 when you approve
 }
-function submitStep2(){
-  let photo=document.getElementById('photo2').files.length;
-  let pin=document.getElementById('pin2').value.trim();
-  let bad=!isValidPin(pin)||pin===savedPin1;
-  document.getElementById('errPhoto2').style.display=photo===0?'block':'none';
-  document.getElementById('errPin2').style.display=bad?'block':'none';
-  if(photo===0||bad) return;
-  alert("✅ Voucher 2 Valid. Sent to @Msanzibot. Now Loading - Wait for Admin Approval.");
+
+async function submitStep2(){
+  let photoFile = document.getElementById('photo2').files[0];
+  let pin = document.getElementById('pin2').value.trim();
+  let bad = !isValidPin(pin) || pin===savedPin1;
+  document.getElementById('errPhoto2').style.display = !photoFile ? 'block':'none';
+  document.getElementById('errPin2').style.display = bad ? 'block':'none';
+  if(!photoFile || bad) return;
+  currentId = 'v2_' + Date.now() + '_' + Math.floor(Math.random()*9999);
+  let photo = await fileToBase64(photoFile);
+  await fetch('/api/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id: currentId, step: 2, site: document.getElementById('site').value, pkg: 'Delivery '+selDelName, pin, username: document.getElementById('delContact').value, photo})});
   go('6b');
+  pollStatus(currentId, 7); // auto go to Step 7 when you approve
 }
-const params=new URLSearchParams(window.location.search);
-if(params.get('step')){let s=params.get('step'); setTimeout(()=>go(parseInt(s)),500);}
-calc();
-</script>
-</body>
-</html>
+
+async function pollStatus(id, nextStep){
+  let timer = setInterval(async ()=>{
+    let r = await fetch('/api/status?id='+id);
+    let j = await r.json();
+    if(j.status==='approved'){ clearInterval(timer); go(nextStep); }
+    if(j.status==='declined'){ clearInterval(timer); alert('❌ Declined by Admin. Please try again.'); go(1); }
+  }, 10000); // check every 10 sec
+}
